@@ -7,13 +7,11 @@ import config from '@/package.json' with {type: 'json'};
 import ColorModeSwitcher from "@/components/Navbar/ColorModeSwitcher";
 import Logo from "@/components/Navbar/Logo";
 import AppPickerMenu from "@/components/AppPicker/AppPickerMenu";
-
-const {IS_STAFF_ENDPOINT} = process.env;
+import {isStaff} from "@/lib/staff";
 
 export default async function Navbar({session}: { session: Session | null, }) {
 
-    const res = await fetch(IS_STAFF_ENDPOINT?.replace('{cid}', session?.user.cid || 'null') || '');
-    const isStaff: boolean = await res.json();
+    const showAdmin = await isStaff(session);
 
     return (
         <AppBar position="sticky">
@@ -27,7 +25,7 @@ export default async function Navbar({session}: { session: Session | null, }) {
                 <span style={{flexGrow: 1,}}></span>
                 <ColorModeSwitcher/>
                 <AppPickerMenu/>
-                {session && isStaff && <Link href="/admin" style={{color: 'inherit',}}>
+                {showAdmin && <Link href="/admin" style={{color: 'inherit',}}>
                     <Button variant="outlined" color="inherit" sx={{ml: 1,}}>ADMIN</Button>
                 </Link>}
                 <LoginButton session={session}/>

@@ -4,8 +4,7 @@ import {authOptions} from "@/auth/auth";
 import {Container, Grid, Typography} from "@mui/material";
 import AdminMenu from "@/components/Admin/AdminMenu";
 import {Metadata} from "next";
-
-const {IS_STAFF_ENDPOINT} = process.env;
+import {isStaff} from "@/lib/staff";
 
 export const metadata: Metadata = {
     title: 'Admin | vZDC ASX',
@@ -20,9 +19,7 @@ export default async function Layout({children}: { children: React.ReactNode }) 
         return <Typography>Only members of the ARTCC can access the ASX. Login to continue.</Typography>
     }
 
-    const res = await fetch(IS_STAFF_ENDPOINT?.replace('{cid}', session.user.cid) || '');
-    const isStaff: boolean = await res.json();
-    if (!isStaff) {
+    if (!await isStaff(session)) {
         return <Typography>Only staff members of the ARTCC can access the admin section</Typography>
     }
 

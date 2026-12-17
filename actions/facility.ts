@@ -99,14 +99,14 @@ export const createOrUpdateFacility = async (formData: FormData) => {
     const facilityZ = z.object({
         id: z.string().optional(),
         name: z.string().nonempty("Name is required"),
-        autoSelectActiveConsolidations: z.boolean(),
+        autoSelectInEventSplits: z.boolean(),
         ids: z.string().optional(),
     });
 
     const result = facilityZ.safeParse({
         id: formData.get('id') as string,
         name: formData.get('name') as string,
-        autoSelectActiveConsolidations: formData.get('autoSelectActiveConsolidations') === 'on',
+        autoSelectInEventSplits: formData.get('autoSelectInEventSplits') === 'on',
         ids: formData.get('ids') as string || '',
     });
 
@@ -121,7 +121,7 @@ export const createOrUpdateFacility = async (formData: FormData) => {
             },
             data: {
                 name: result.data.name,
-                autoSelectActiveConsolidations: result.data.autoSelectActiveConsolidations,
+                autoSelectInEventSplits: result.data.autoSelectInEventSplits,
             },
         });
 
@@ -137,7 +137,7 @@ export const createOrUpdateFacility = async (formData: FormData) => {
         const facility = await prisma.radarFacility.create({
             data: {
                 name: result.data.name,
-                autoSelectActiveConsolidations: result.data.autoSelectActiveConsolidations,
+                autoSelectInEventSplits: result.data.autoSelectInEventSplits,
             },
         });
 

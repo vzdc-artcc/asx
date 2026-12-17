@@ -5,7 +5,7 @@ import DefaultConditionsSelector from "@/components/Admin/Defaults/DefaultCondit
 
 export default async function Page() {
 
-    const defaultActiveConditions = await prisma.activeConsolidationsDefaultConditions.findFirst({
+    const defaultActiveConditions = await prisma.eventSplitsDefaultConditions.findFirst({
         include: {
             conditions: {
                 include: {
@@ -32,7 +32,7 @@ export default async function Page() {
         <Card>
             <CardContent>
                 <Typography variant="h5" gutterBottom>Default Active Conditions</Typography>
-                <Typography gutterBottom>These conditions will be active automatically in the active consolidations
+                <Typography gutterBottom>These conditions will be active automatically in the event splits
                     window.</Typography>
                 <DefaultConditionsSelector active={conditions} allConditions={allConditions}/>
             </CardContent>

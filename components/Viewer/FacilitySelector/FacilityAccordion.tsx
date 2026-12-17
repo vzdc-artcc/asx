@@ -31,7 +31,7 @@ export default function FacilityAccordion({facility, onDelete, disableDelete}: {
         return <></>
     }
 
-    const sectors = facility.sectors.filter((s) => !config.data?.liveConsolidations || config.data.liveConsolidations.some(lc => lc.primarySectorId === s.idsRadarSectorId));
+    const sectors = facility.sectors.filter((s) => !config.data?.eventSplits || config.data.eventSplits.some(split => split.primarySectorId === s.idsRadarSectorId));
     const activeSectors = config.data.activeSectors.filter(sector => sectors.map(s => s.id).includes(sector.id));
     const selectAll = activeSectors.length === sectors.length;
 
@@ -55,14 +55,14 @@ export default function FacilityAccordion({facility, onDelete, disableDelete}: {
         }
     };
 
-    const allSectorsSameColor = activeSectors.length > 0 && activeSectors.every(sector => getMappingColor(!!config.data?.liveConsolidations, sector, config.data!.colorOverrides) === getMappingColor(!!config.data?.liveConsolidations, activeSectors[0], config.data!.colorOverrides));
-    const everySectorSameColor = sectors.length > 0 && sectors.every(sector => getMappingColor(!!config.data?.liveConsolidations, sector, config.data!.colorOverrides) === getMappingColor(!!config.data?.liveConsolidations, sectors[0], config.data!.colorOverrides));
+    const allSectorsSameColor = activeSectors.length > 0 && activeSectors.every(sector => getMappingColor(!!config.data?.eventSplits, sector, config.data!.colorOverrides) === getMappingColor(!!config.data?.eventSplits, activeSectors[0], config.data!.colorOverrides));
+    const everySectorSameColor = sectors.length > 0 && sectors.every(sector => getMappingColor(!!config.data?.eventSplits, sector, config.data!.colorOverrides) === getMappingColor(!!config.data?.eventSplits, sectors[0], config.data!.colorOverrides));
 
     let color;
     if (allSectorsSameColor) {
-        color = getMappingColor(!!config.data?.liveConsolidations, activeSectors[0], config.data!.colorOverrides);
+        color = getMappingColor(!!config.data?.eventSplits, activeSectors[0], config.data!.colorOverrides);
     } else if (everySectorSameColor) {
-        color = getMappingColor(!!config.data?.liveConsolidations, sectors[0], config.data!.colorOverrides);
+        color = getMappingColor(!!config.data?.eventSplits, sectors[0], config.data!.colorOverrides);
     } else {
         color = undefined;
     }

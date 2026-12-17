@@ -6,9 +6,9 @@ import {log} from "@/actions/log";
 
 export const updateDefaults = async (ids: string[]) => {
 
-    await prisma.activeConsolidationsDefaultConditions.deleteMany();
+    await prisma.eventSplitsDefaultConditions.deleteMany();
 
-    await prisma.activeConsolidationsDefaultConditions.create({
+    await prisma.eventSplitsDefaultConditions.create({
         data: {
             conditions: {
                 connect: ids.map((id) => ({id})),

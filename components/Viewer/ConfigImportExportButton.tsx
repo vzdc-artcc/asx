@@ -68,8 +68,8 @@ export default function ConfigImportExportButton() {
                         Map Settings</Button>
                     <br/>
                     <Typography variant="caption">There is no guarantee that the export will last for a long time. Any
-                        changes to the facilities, video maps, sectors, airspace conditions, and IDS real time
-                        consolidations can and most probably will break file.</Typography>
+                        changes to the facilities, video maps, sectors, airspace conditions, and event splits
+                        can and most probably will break file.</Typography>
                     <Divider sx={{my: 2,}}/>
                     <Typography sx={{ fontWeight: 'bold' }} gutterBottom>Import</Typography>
                     <input type="file" accept=".json" onChange={(e) => {
@@ -78,7 +78,10 @@ export default function ConfigImportExportButton() {
                             const reader = new FileReader();
                             reader.onload = (event) => {
                                 try {
-                                    const importedConfig = JSON.parse(event.target?.result as string);
+                                    // Exports from before the event splits have the old names.
+                                    const importedConfig = JSON.parse((event.target?.result as string)
+                                        .replaceAll('"liveConsolidations":', '"eventSplits":')
+                                        .replaceAll('"consolidationColor":', '"eventSplitColor":'));
                                     setConfigText(importedConfig);
                                 } catch {
                                     toast.error('Invalid JSON file. Please try again.');

@@ -8,7 +8,7 @@ import {
 import React, {createContext, useCallback, useContext, useEffect, useState} from "react";
 import {fetchDefaultInformation} from "@/actions/data";
 import {AirspaceViewerDataContext} from "@/contexts/AirspaceViewerDataContext";
-import {IdsConsolidation} from "@/types/ids";
+import {EventSplit} from "@/types/eventSplit";
 import {RouteDisplayData} from "@/types/route";
 
 export type ColorOverride = {
@@ -33,7 +33,7 @@ export type AirspaceViewerData = {
     activeVideoMaps: VideoMapWithMappings[];
     activeSectors: SectorMappingWithConditions[];
     activeFacilities: RadarFacilityWithSectors[];
-    liveConsolidations?: IdsConsolidation[];
+    eventSplits?: EventSplit[];
     renderableIds?: string[];
     colorOverrides: ColorOverride[];
     legendIds: string[];
@@ -44,8 +44,8 @@ export const defaultValue: AirspaceViewerConfig = {};
 
 export const AirspaceViewerConfigContext = createContext<AirspaceViewerConfig>(defaultValue);
 
-export const AirspaceViewerConfigProvider = ({liveConsolidations, children}: {
-    liveConsolidations?: IdsConsolidation[],
+export const AirspaceViewerConfigProvider = ({eventSplits, children}: {
+    eventSplits?: EventSplit[],
     children: React.ReactNode,
 }) => {
     const [data, setData] = useState<AirspaceViewerConfig>(defaultValue);
@@ -185,7 +185,7 @@ export const AirspaceViewerConfigProvider = ({liveConsolidations, children}: {
         fetchDefaultInformation().then(({defaultConditions, defaultVideoMaps}) => {
             const result: AirspaceViewerData = {
                 activeAirspaceConditions: defaultConditions,
-                liveConsolidations,
+                eventSplits,
                 activeVideoMaps: defaultVideoMaps,
                 activeSectors: [],
                 activeFacilities: [],
@@ -194,20 +194,20 @@ export const AirspaceViewerConfigProvider = ({liveConsolidations, children}: {
                 legendIds: [],
             };
 
-            if (liveConsolidations) {
+            if (eventSplits) {
                 const renderableIds: string[] = [];
                 const activeSectors: SectorMappingWithConditions[] = [];
                 const legendIds: string[] = [];
 
-                for (const consol of liveConsolidations) {
-                    const primarySector = findSectorByIdsId(consol.primarySectorId, allData?.allRadarFacilities);
+                for (const split of eventSplits) {
+                    const primarySector = findSectorByIdsId(split.primarySectorId, allData?.allRadarFacilities);
                     if (primarySector) {
                         renderableIds.push(primarySector.id);
                         const radarFacility = allData?.allRadarFacilities.find((fac) =>
-                            fac.sectors.some((sector) => sector.idsRadarSectorId === consol.primarySectorId)
+                            fac.sectors.some((sector) => sector.idsRadarSectorId === split.primarySectorId)
                         );
                         if (radarFacility) {
-                            if (radarFacility.autoSelectActiveConsolidations) {
+                            if (radarFacility.autoSelectInEventSplits) {
                                 activeSectors.push(primarySector);
                                 legendIds.push(primarySector.id);
                             }
@@ -237,7 +237,7 @@ export const AirspaceViewerConfigProvider = ({liveConsolidations, children}: {
                 updateLegends,
             });
         });
-    }, [liveConsolidations, allData, updateConditions, updateVideoMaps, updateFacilities, updateSectors, updateColor, updateConfig, updateRoutes, updateLegends]);
+    }, [eventSplits, allData, updateConditions, updateVideoMaps, updateFacilities, updateSectors, updateColor, updateConfig, updateRoutes, updateLegends]);
 
     return (
         <AirspaceViewerConfigContext.Provider value={data}>

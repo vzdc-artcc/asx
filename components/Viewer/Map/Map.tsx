@@ -61,7 +61,7 @@ export default function Map() {
             activeAirspaceConditions: activeConditions,
             activeVideoMaps,
             activeSectors,
-            liveConsolidations,
+            eventSplits,
             colorOverrides,
         } = config.data;
 
@@ -93,7 +93,7 @@ export default function Map() {
                 break;
             }
 
-            const sectorColor = getMappingColor(!!liveConsolidations, sector, colorOverrides);
+            const sectorColor = getMappingColor(!!eventSplits, sector, colorOverrides);
             geoJsonToRequest.push({
                 key: mappingJson.jsonKey,
                 color: sectorColor,
@@ -111,12 +111,12 @@ export default function Map() {
                 }
             }
 
-            if (liveConsolidations) {
-                const secondarySectorIds = liveConsolidations
-                    .filter(consolidation => consolidation.primarySectorId === sector.idsRadarSectorId)
-                    .flatMap(consolidation => consolidation.secondarySectorIds);
+            if (eventSplits) {
+                const secondarySectorIds = eventSplits
+                    .filter(split => split.primarySectorId === sector.idsRadarSectorId)
+                    .flatMap(split => split.secondarySectorIds);
 
-                const secondarySectors = addSecondaryConsolidationSectors(secondarySectorIds, allData.allRadarFacilities.flatMap((fac) => fac.sectors));
+                const secondarySectors = getSecondarySectors(secondarySectorIds, allData.allRadarFacilities.flatMap((fac) => fac.sectors));
 
                 for (const secondarySector of secondarySectors) {
                     const secondaryMappingJson = getMappingJsonForConditions(secondarySector.mappings, activeConditions);
@@ -249,7 +249,7 @@ const getMappingJsonForConditions = (
     }
 }
 
-const addSecondaryConsolidationSectors = (secondarySectorIds: string[], allSectors: SectorMappingWithConditions[]) => {
+const getSecondarySectors = (secondarySectorIds: string[], allSectors: SectorMappingWithConditions[]) => {
     return allSectors.filter(sector => secondarySectorIds.includes(sector.idsRadarSectorId));
 }
 

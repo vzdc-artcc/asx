@@ -1,6 +1,6 @@
 import React from 'react';
 import {AirspaceViewerDataProvider} from "@/contexts/AirspaceViewerDataContext";
-import {Box, Button, Card, CardContent, Container, Divider, Grid, Stack, Typography} from "@mui/material";
+import {Alert, Box, Button, Card, CardContent, Container, Divider, Grid, Stack, Typography} from "@mui/material";
 import {AirspaceViewerConfigProvider} from "@/contexts/AirspaceViewerConfigContext";
 import AirspaceConditionSelector from "@/components/Viewer/AirspaceCondition/AirspaceConditionSelector";
 import VideoMapSelector from "@/components/Viewer/VideoMapSelector/VideoMapSelector";
@@ -19,9 +19,9 @@ export default async function AirspaceViewer({useConsolidations}: { useConsolida
     let idsConsolidations = undefined;
     if (useConsolidations) {
         const res = await fetch(IDS_CONSOLIDATIONS_URL || '', {
-            next: {
-                revalidate: 10,
-            },
+            // Next.js serves an expired response once more before it loads a new one, which would show old splits when an
+            // event starts.
+            cache: 'no-store',
         });
 
         if (res.ok) {
@@ -35,9 +35,8 @@ export default async function AirspaceViewer({useConsolidations}: { useConsolida
                                 <Info color="error"/>
                                 <Typography variant="h5">Unable to Load Active Consolidations</Typography>
                             </Stack>
-                            <Typography gutterBottom>We could not communicate with the I.D.S. properly in order to fetch
-                                the
-                                most up to date radar consolidations.</Typography>
+                            <Typography gutterBottom>We could not communicate with the vZDC website properly in order to
+                                fetch the most up to date radar consolidations.</Typography>
                             <Typography gutterBottom>If this problem persists, inform the Webmaster or the web
                                 team.</Typography>
                             <Link href="/" style={{color: 'inherit', textDecoration: 'none',}}>
@@ -56,6 +55,10 @@ export default async function AirspaceViewer({useConsolidations}: { useConsolida
         <AirspaceViewerDataProvider>
             <AirspaceViewerConfigProvider liveConsolidations={idsConsolidations}>
                 <Grid container columns={10} spacing={2} sx={{m: 2}}>
+                    {idsConsolidations?.length === 0 && <Grid size={10}>
+                        <Alert severity="info">No event splits are active right now. They show up here when an event with
+                            splits starts.</Alert>
+                    </Grid>}
                     <Grid size={10}>
                         <AirspaceConditionSelector/>
                     </Grid>

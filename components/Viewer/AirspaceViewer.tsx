@@ -18,13 +18,18 @@ export default async function AirspaceViewer({showEventSplits}: { showEventSplit
 
     let eventSplits = undefined;
     if (showEventSplits) {
+        // Every visit asks the website, so a slow or failing website shows the card below instead of a page that hangs
         const res = await fetch(EVENT_SPLITS_URL || '', {
             // Next.js serves an expired response once more before it loads a new one, which would show old splits when an
             // event starts.
             cache: 'no-store',
+            signal: AbortSignal.timeout(5000),
+        }).catch((error) => {
+            console.error('Could not load the event splits:', error);
+            return null;
         });
 
-        if (res.ok) {
+        if (res?.ok) {
             eventSplits = await res.json();
         } else {
             return (

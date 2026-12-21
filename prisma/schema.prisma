@@ -76,7 +76,7 @@ model RadarFacility {
   id   String @id @default(cuid())
   name String @unique
 
-  autoSelectActiveConsolidations Boolean @default(false)
+  autoSelectInEventSplits Boolean @default(false) @map("autoSelectActiveConsolidations")
 
   sectors SectorMapping[]
 
@@ -87,10 +87,10 @@ model SectorMapping {
   id               String @id @default(cuid())
   idsRadarSectorId String @unique
 
-  name               String
-  explorerColor      String @default("#FFFFFF")
-  consolidationColor String @default("#FF0000")
-  frequency          String @default("199.998")
+  name            String
+  explorerColor   String @default("#FFFFFF")
+  eventSplitColor String @default("#FF0000") @map("consolidationColor")
+  frequency       String @default("199.998")
 
   radarFacility   RadarFacility @relation(fields: [radarFacilityId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   radarFacilityId String
@@ -134,14 +134,17 @@ model AirspaceCondition {
 
   mappings MappingJson[]
 
-  defaultInActive   ActiveConsolidationsDefaultConditions? @relation(fields: [defaultInActiveId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  defaultInActive   EventSplitsDefaultConditions? @relation(fields: [defaultInActiveId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   defaultInActiveId String?
 }
 
-model ActiveConsolidationsDefaultConditions {
+model EventSplitsDefaultConditions {
   id String @id @default(cuid())
 
   conditions AirspaceCondition[]
+
+  // the table and columns with the old name are only renamed in the code
+  @@map("ActiveConsolidationsDefaultConditions")
 }
 
 enum LogType {

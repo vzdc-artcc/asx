@@ -51,7 +51,7 @@ export default function SectorCheckboxes({sectors}: { sectors: SectorMappingWith
                         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                             <Typography>{sector.name}</Typography>
                             <FacilityColorPicker
-                                existingColor={getMappingColor(!!config.data?.liveConsolidations, sector, config.data?.colorOverrides || [])}
+                                existingColor={getMappingColor(!!config.data?.eventSplits, sector, config.data?.colorOverrides || [])}
                                 onChange={(color) => config.updateColor?.(sector.id, color)}/>
                             <SectorLegendToggle sectorId={sector.id} />
                             {getConditionChips(sector.mappings.flatMap(mapping => mapping.airspaceCondition).filter((ac) => !!ac))}

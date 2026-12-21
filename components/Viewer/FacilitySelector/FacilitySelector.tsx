@@ -33,19 +33,19 @@ export default function FacilitySelector() {
 
     return (
         <Box sx={{display: 'flex', flexDirection: 'column', height: '100%'}}>
-            {!config.data?.liveConsolidations && <>
+            {!config.data?.eventSplits && <>
                 <FacilityAddForm onSubmit={onAddFacility}/>
                 <Divider sx={{my: 2,}}/>
             </>}
             <Typography variant="subtitle2" sx={{ textAlign: 'center' }}
-                        gutterBottom>{config.data?.liveConsolidations ? 'Online' : 'Selected'} Facilities</Typography>
+                        gutterBottom>{config.data?.eventSplits ? 'Online' : 'Selected'} Facilities</Typography>
             {activeFacilities.length === 0 &&
                 <Typography variant="subtitle1" sx={{ textAlign: 'center' }}>No
-                    facilities {config.data.liveConsolidations ? 'online' : 'selected'}</Typography>}
+                    facilities {config.data.eventSplits ? 'online' : 'selected'}</Typography>}
             <Box sx={{flex: 1, overflow: 'auto'}}>
                 {activeFacilities.map(facility => (
                     <FacilityAccordion key={facility.id} facility={facility} onDelete={onDeleteFacility}
-                                       disableDelete={!!config.data?.liveConsolidations}/>
+                                       disableDelete={!!config.data?.eventSplits}/>
                 ))}
             </Box>
         </Box>

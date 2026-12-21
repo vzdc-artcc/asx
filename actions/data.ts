@@ -74,7 +74,7 @@ export const fetchDefaultInformation = async (): Promise<{
     defaultConditions: AirspaceConditionWithContainer[],
     defaultVideoMaps: VideoMapWithMappings[]
 }> => {
-    const defaultConditions = await prisma.activeConsolidationsDefaultConditions.findFirst({
+    const defaultConditions = await prisma.eventSplitsDefaultConditions.findFirst({
         include: {
             conditions: {
                 include: {

@@ -36,11 +36,11 @@ export default function SectorMappingForm({ radarFacility, sectorMapping }: { ra
                 <TextField name="explorerColor" label="Airspace Explorer Color *" variant="filled"
                            defaultValue={sectorMapping?.explorerColor}
                            fullWidth/>
-                <TextField name="consolidationColor" label="Live Consolidation Color *" variant="filled"
-                           defaultValue={sectorMapping?.consolidationColor}
+                <TextField name="eventSplitColor" label="Event Split Color *" variant="filled"
+                           defaultValue={sectorMapping?.eventSplitColor}
                            fullWidth/>
                 <TextField name="idsRadarSectorId"
-                           helperText="This will be used for radar consolidations.  The ID will be located in the URL and in the Edit window of each sector: /admin/radars/<RADAR FACILITY>/sectors/<SECTOR ID>"
+                           helperText="This connects the sector to the event splits.  The ID will be located in the URL and in the Edit window of each sector: /admin/radars/<RADAR FACILITY>/sectors/<SECTOR ID>"
                            label="IDS Radar Sector ID *" placeholder="This must be EXACTLY the ID displayed in the IDS."
                            variant="filled" defaultValue={sectorMapping?.idsRadarSectorId || ''} fullWidth/>
                 <Box>

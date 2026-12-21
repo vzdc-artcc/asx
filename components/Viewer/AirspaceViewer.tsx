@@ -1,6 +1,6 @@
 import React from 'react';
 import {AirspaceViewerDataProvider} from "@/contexts/AirspaceViewerDataContext";
-import {Box, Button, Card, CardContent, Container, Divider, Grid, Stack, Typography} from "@mui/material";
+import {Alert, Box, Button, Card, CardContent, Container, Divider, Grid, Stack, Typography} from "@mui/material";
 import {AirspaceViewerConfigProvider} from "@/contexts/AirspaceViewerConfigContext";
 import AirspaceConditionSelector from "@/components/Viewer/AirspaceCondition/AirspaceConditionSelector";
 import VideoMapSelector from "@/components/Viewer/VideoMapSelector/VideoMapSelector";
@@ -12,20 +12,25 @@ import ConfigImportExportButton from "@/components/Viewer/ConfigImportExportButt
 import RouteAddForm from "@/components/Viewer/Route/RouteAddForm";
 import RouteList from "@/components/Viewer/Route/RouteList";
 
-const {IDS_CONSOLIDATIONS_URL} = process.env;
+const {EVENT_SPLITS_URL} = process.env;
 
-export default async function AirspaceViewer({useConsolidations}: { useConsolidations?: boolean }) {
+export default async function AirspaceViewer({showEventSplits}: { showEventSplits?: boolean }) {
 
-    let idsConsolidations = undefined;
-    if (useConsolidations) {
-        const res = await fetch(IDS_CONSOLIDATIONS_URL || '', {
-            next: {
-                revalidate: 10,
-            },
+    let eventSplits = undefined;
+    if (showEventSplits) {
+        // Every visit asks the website, so a slow or failing website shows the card below instead of a page that hangs
+        const res = await fetch(EVENT_SPLITS_URL || '', {
+            // Next.js serves an expired response once more before it loads a new one, which would show old splits when an
+            // event starts.
+            cache: 'no-store',
+            signal: AbortSignal.timeout(5000),
+        }).catch((error) => {
+            console.error('Could not load the event splits:', error);
+            return null;
         });
 
-        if (res.ok) {
-            idsConsolidations = await res.json();
+        if (res?.ok) {
+            eventSplits = await res.json();
         } else {
             return (
                 <Container maxWidth="lg" sx={{mt: 2,}}>
@@ -33,11 +38,10 @@ export default async function AirspaceViewer({useConsolidations}: { useConsolida
                         <CardContent>
                             <Stack direction="row" spacing={1} sx={{mb: 1, alignItems: 'center'}}>
                                 <Info color="error"/>
-                                <Typography variant="h5">Unable to Load Active Consolidations</Typography>
+                                <Typography variant="h5">Unable to Load Event Splits</Typography>
                             </Stack>
-                            <Typography gutterBottom>We could not communicate with the I.D.S. properly in order to fetch
-                                the
-                                most up to date radar consolidations.</Typography>
+                            <Typography gutterBottom>We could not communicate with the vZDC website properly in order to
+                                fetch the event splits.</Typography>
                             <Typography gutterBottom>If this problem persists, inform the Webmaster or the web
                                 team.</Typography>
                             <Link href="/" style={{color: 'inherit', textDecoration: 'none',}}>
@@ -54,8 +58,12 @@ export default async function AirspaceViewer({useConsolidations}: { useConsolida
 
     return (
         <AirspaceViewerDataProvider>
-            <AirspaceViewerConfigProvider liveConsolidations={idsConsolidations}>
+            <AirspaceViewerConfigProvider eventSplits={eventSplits}>
                 <Grid container columns={10} spacing={2} sx={{m: 2}}>
+                    {eventSplits?.length === 0 && <Grid size={10}>
+                        <Alert severity="info">No event splits are active right now. They show up here when an event with
+                            splits starts.</Alert>
+                    </Grid>}
                     <Grid size={10}>
                         <AirspaceConditionSelector/>
                     </Grid>

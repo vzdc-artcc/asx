@@ -1,4 +1,4 @@
-export type IdsConsolidation = {
+export type EventSplit = {
     primarySectorId: string;
     secondarySectorIds: string[];
 };

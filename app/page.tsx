@@ -1,7 +1,7 @@
 import {Card, CardActionArea, CardContent, CardMedia, Container, Grid, Typography} from "@mui/material";
 import Image from "next/image";
 import airspaceExplorer from "@/public/img/airspace-explorer.png";
-import activeConsolidations from "@/public/img/active-consolidations.png";
+import eventSplits from "@/public/img/event-splits.png";
 import Link from "next/link";
 
 
@@ -10,14 +10,14 @@ export default function Home() {
       (<Container maxWidth="md" sx={{mt: 10,}}>
       <Grid container spacing={4} columns={2}>
         <Grid size={{ xs: 2, md: 1, }}>
-          <Link href="/active-consolidations" style={{color: 'inherit', textDecoration: 'none',}}>
+          <Link href="/event-splits" style={{color: 'inherit', textDecoration: 'none',}}>
             <Card sx={{height: '100%',}}>
               <CardActionArea>
-                <CardMedia title="Active Radar Consolidations">
+                <CardMedia title="Event Splits">
                   <div style={{position: 'relative', width: '100%', height: 200,}}>
                       <Image
-                          src={activeConsolidations}
-                          alt="Active Radar Consolidations"
+                          src={eventSplits}
+                          alt="Event Splits"
                           fill
                           sizes="100vw"
                           style={{
@@ -26,8 +26,8 @@ export default function Home() {
                   </div>
                 </CardMedia>
                 <CardContent>
-                  <Typography variant="h5" gutterBottom>Active Radar Consolidations</Typography>
-                  <Typography>See the current radar splits vZDC is using. Accuracy is not guaranteed unless explicitly
+                  <Typography variant="h5" gutterBottom>Event Splits</Typography>
+                  <Typography>See how vZDC splits its sectors during an event. Accuracy is not guaranteed unless explicitly
                     communicated through official mediums.</Typography>
                 </CardContent>
               </CardActionArea>
@@ -38,7 +38,7 @@ export default function Home() {
           <Link href="/explorer" style={{color: 'inherit', textDecoration: 'none',}}>
             <Card sx={{height: '100%',}}>
               <CardActionArea sx={{height: '100%',}}>
-                <CardMedia title="Active Radar Consolidations">
+                <CardMedia title="Airspace Explorer">
                   <div style={{position: 'relative', width: '100%', height: 200,}}>
                       <Image
                           src={airspaceExplorer}

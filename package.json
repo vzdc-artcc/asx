@@ -26,7 +26,7 @@
     "@types/react-leaflet": "^3.0.0",
     "dotenv": "^17.4.1",
     "leaflet": "^1.9.4",
-    "next": "^16.2.3",
+    "next": "^16.5.3",
     "next-auth": "^4.24.13",
     "prisma": "^7.7.0",
     "react": "^19.2.5",
@@ -45,7 +45,7 @@
     "@types/react": "19.2.6",
     "@types/react-dom": "19.2.3",
     "eslint": "^10.2.0",
-    "eslint-config-next": "^16.2.3",
+    "eslint-config-next": "^16.5.3",
     "typescript": "^6.0.2"
   },
   "overrides": {
